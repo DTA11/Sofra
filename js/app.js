@@ -4,7 +4,7 @@ import { t, L, keys, regionCountry, tx, setLang, getLang, unitLabel, DAYS, MONTH
 import * as store from './store.js';
 import { liveGuides, GUIDE_INDEX } from './data/guides.js';
 import { ZIM_NOTES } from './data/recipes-zimnica.js';
-import { dishArt, ICON, KILIM } from './art.js';
+import { dishArt, ICON, KILIM, PHOTOS } from './art.js';
 import { fold, search, queryWords, textMatch } from './search.js';
 import { nutrition, grams, GRADE_COLORS } from './nutrition.js';
 import { generatePlan, swapDay, swapDish, markCooked, setDayDishes, shoppingList, shopParts, niceQ, panArea, parseISO, seasonalNow, kindOf } from './planner.js';
@@ -248,11 +248,20 @@ function pickPool() {
   const lite = (st.health || 0) >= 2 ? all.filter((r) => !'DE'.includes(nutrition(r).grade)) : all;
   return lite.length ? lite : all;
 }
+// load the next suggestion's photo in the background, so "Drugi prijedlog" shows it at once
+function preloadPick() {
+  const pool = pickPool(), n = pool.length; if (n < 2 || ui.pickIdx == null) return;
+  let k; do { k = Math.floor(Math.random() * n); } while (k === ui.pickIdx % n);
+  ui.nextPick = k; // the next "Drugi prijedlog" uses this one
+  const r = pool[k];
+  if (PHOTOS.has(r.id)) { const im = new Image(); im.src = `photos/${r.id}-l.webp`; }
+}
 function todayPick() {
   const pool = pickPool(); if (!pool.length) return '';
   if (ui.pickIdx == null) { const d = new Date(); const seed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); ui.pickIdx = (seed * 7919) % pool.length; }
   const r = pool[ui.pickIdx % pool.length];
   const st = S();
+  setTimeout(preloadPick, 800); // pick the next suggestion now and fetch its photo while this one is on screen
   return `<div class="pick">
       <a class="pick-art" href="#/recipe/${r.id}">${dishArt(r, 'big')}</a>
       <div class="pick-txt">
@@ -1263,7 +1272,7 @@ document.addEventListener('click', (e) => {
     }
     case 'reset': if (confirm(t('resetQ'))) { store.resetAll(); setLang(S().lang); go('#/plan'); } break;
     case 'install': doInstall(); break;
-    case 'repick': { const n = pickPool().length; if (n > 1) { let k; do { k = Math.floor(Math.random() * n); } while (k === ui.pickIdx % n); ui.pickIdx = k; }
+    case 'repick': { const n = pickPool().length; if (n > 1) { let k = ui.nextPick; if (k == null || k >= n || k === ui.pickIdx % n) { do { k = Math.floor(Math.random() * n); } while (k === ui.pickIdx % n); } ui.pickIdx = k; ui.nextPick = null; }
       const pk = document.querySelector('.pick'); if (pk) pk.outerHTML = todayPick(); else rer(); break; } // swap in place: no re-render, no jump to top
     case 'homeplan': if (!(st.guide || {}).done && !(st.guide || {}).pantry) go('#/plan'); else askRange(() => go('#/plan')); break;
     default: break;

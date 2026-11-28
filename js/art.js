@@ -145,7 +145,9 @@ export const PHOTOS = new Set(['pasta-fagioli', 'begova-corba', 'cevapi', 'sarma
 export function dishArt(r, cls = '') {
   if (PHOTOS.has(r.id)) {
     const big = cls === 'big';
-    return `<img class="art photo ${cls}" src="photos/${r.id}-${big ? 'l' : 's'}.webp" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async">`;
+    // big photo: the small one (tiny, usually already cached) and a warm colour show underneath while it loads — never a dark box
+    const under = big ? ` style="background:${(CU_COLORS[r.cu] || CU_COLORS.svakodnevno)[1]} url(photos/${r.id}-s.webp) center/cover"` : '';
+    return `<img class="art photo ${cls}" src="photos/${r.id}-${big ? 'l' : 's'}.webp" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async"${under}>`;
   }
   const [c, bg] = CU_COLORS[r.cu] || CU_COLORS.svakodnevno;
   const has = (id) => r.ing.some((i) => i[0] === id);
