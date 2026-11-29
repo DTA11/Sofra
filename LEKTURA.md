@@ -61,3 +61,4 @@ Ako nešto ne valja, vrati staru verziju ili napiši bolju.
 
 ## Novi recepti (builder)
 - Serija A (28. 11. 2026, sofra-v109): 11 novih jela po Lakišiću u js/data/recipes-books2.js — novi tekstovi, čekaju pregled izvornog govornika. Imena bez mjesta (npr. knjiga „Bosanska đulbastija“ → kasnije bez „Bosanska“). Gdje knjiga kaže „malo“, količina je procjena (mljeveno meso u čorbi od leće 150 g, kupus u kupus-piti 600 g, paradajz u patlidžan-dolmi 2 kom). Začinska mješavina iz recepta za čorbu od leće je izostavljena (pravilo bez proizvođača). Hadžijski ćevap: „5 listova papira“ zamijenjeno s „po jedan list za svaku porciju“ (porcije se skaliraju).
+- Musaka od krompira (29. 11. 2026, vlasnik): brašno izbačeno (knjiga: 4 dkg brašna, kriške pohane kao kod musake od patlidžana) — krompir se sad prži bez brašna; dodano: debljina kolutova, prženje 1–2 min po strani, tepsija 25 × 35 cm, koliko preljeva (do pola visine, ne pliva), 200 °C 30–35 min.
