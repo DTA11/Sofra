@@ -1,6 +1,6 @@
 # Sofra — plan razvoja
 
-Redoslijed je prijedlog (stanje 28. 11. 2026, sofra-v118, 287 recepata, 68 fotografija). Urađeno: 1 (Ne volimo), 11 (Roštilj), 12 (Zimnica), 13 (Užina), 14 (Način kuhanja), 15 (Lektura), 16 (Pretraga).
+Redoslijed je prijedlog (stanje 29. 11. 2026, sofra-v119, 287 recepata, 68 fotografija). Urađeno: 1 (Ne volimo), 11 (Roštilj), 12 (Zimnica), 13 (Užina), 14 (Način kuhanja), 15 (Lektura), 16 (Pretraga).
 
 ## Sljedeće (preporuka: 1 i 2 prvo)
 1. ✅ **„Ne volimo“** (urađeno 26. 11. 2026, sofra-v93) — Postavke → „Ne volimo“: 22 grupe (gljive, riba, iznutrice, kupus, grah/leća/slanutak…) + bilo koja namirnica preko polja „Dodaj drugu namirnicu“ (st.dislikes, ID-jevi iz ingredients.js, DISLIKE_GROUPS). Planer (eligible), prilozi i „Prijedlog za danas“ preskaču jela koja ih trebaju (opcionalni sastojci se ne broje); recept ostaje u listi, na njemu piše „Ne volite: …“.
@@ -11,7 +11,10 @@ Redoslijed je prijedlog (stanje 28. 11. 2026, sofra-v118, 287 recepata, 68 fotog
 6. **„Ekran ostaje upaljen“ na iPhoneu** — Wake Lock u Safariju ponekad ne radi („Ekran se može ugasiti“); dodati rezervno rješenje (npr. nevidljivi video u petlji) i provjeriti na iPhoneu.
 
 ## U toku
-- **Novi recepti (150–200)** — serija po serija u chatu (zakazani zadatak nije mogao biti napravljen iz chata), plan i pravila u RECIPE-PLAN.md; urađeno: serija A (11 jela po Lakišiću, sofra-v109): domaća jela, rezanci i ramen, bowl, curry, tacos, Mediteran, klasika, zdravo i brzo, slatko i doručak iz svijeta; novi stil planera „Iz svijeta“.
+- **Novi recepti (150–200)** — serija po serija u chatu, plan i pravila u RECIPE-PLAN.md, činjenice iz knjiga u tools/book-notes.md. Urađeno: serija A (11 jela po Lakišiću, sofra-v109). Sljedeće: serija B (Lakišić 12–22), C (vojnička kuhinja II), pa 1–12 (domaća jela, rezanci i ramen, bowl, curry, tacos, Mediteran, klasika, zdravo i brzo, slatko i doručak iz svijeta; novi stil planera „Iz svijeta“ prije prvog svjetskog jela).
+
+## Pauza (30. 11. 2026)
+Razvoj je pauziran do nove pretplate. Aplikacija radi sama (Netlify, offline), ništa ne treba održavati. Pri nastavku: pročitaj ovaj fajl, RECIPE-PLAN.md i LEKTURA.md; prvo nove fotografije koje vlasnik pošalje (16:10, 480/1200 webp, PHOTOS u js/art.js, share-pages), pa serija B. Knjige (PDF) nisu u repou — vlasnik ih ima na telefonu; za serije A–C su dovoljne bilješke u tools/book-notes.md.
 
 ## Već planirano
 7. **Vodič #2 „Mjere i porcije“** — isti oblik kao vodič za rižu (kratki odgovor, tabela, porcije po osobi, koraci, greške, ostaci, linkovi na recepte), bs + en.
