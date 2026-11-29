@@ -18,6 +18,7 @@ pregledniku na telefonu (`localStorage`). Sigurnosna kopija: *Postavke → Izvez
 - Jedan spisak za kupovinu po odjeljcima prodavnice → WhatsApp / Viber / dijeljenje; kupljeno ide u ostavu
 - Pravi PDF fajl (sedmica: plan + spisak + recepti; samo spisak; jedan recept) — preuzmi, podijeli ili otvori; štampa samo na zahtjev. PDF se pravi u pregledniku (js/pdf.js) s ugrađenim DejaVu fontovima (fonts/, licenca u fonts/LICENSE.txt)
 - Zdravlje: procjena kcal, bjelančevina, masti, ugljikohidrata, vlakana i soli po porciji i na 100 g (js/data/nutrition.js + js/nutrition.js), ocjena A–E po pravilima Nutri-Score 2023, oznake (puno povrća, puno soli…), filter po ocjeni, kcal po danu u planu, opcija „Prednost zdravijim jelima“
+- **Dva načina pripreme**: recept može imati `ways` (npr. musaka s prženim ili sirovim krompirom) — prekidač „Način pripreme“ na receptu i u kuhanju, izbor se pamti.
 - **Pretraga** (js/search.js) oprašta greške u pisanju: bez kvačica (cufte → ćufte, djuvec/duvec → đuveč), drugi padež ili množina (salate → salata, ćevape → ćevapi, salads → salad), više riječi (sve moraju postojati), a kad nema tačnog pogotka, dozvoljava jedno slovo pogrešno po riječi (srama → sarma) i piše „nema tačnog pogotka, ovo su slična“. Isto u Ostavi i u „Ne volimo“.
 - Filteri: kuhinja, glavni sastojak, vrsta jela, obrok, vrijeme, oprema (sač/peka, ekspres lonac, rerna, kazan, roštilj), posno, za djecu…
 - Ramazanski / iftar način, praznični meniji (Bajram, iftar, Badnji dan, Božić, Nova godina)

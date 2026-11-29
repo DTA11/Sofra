@@ -98,6 +98,19 @@ function derive(r) {
 // the sheets are rewritten for big hand-stretched jufke. Nutrition and grades always use the
 // shop version (r.ingShop) so they never change with the switch.
 export const JUF = { home: true };
+// Recipes with two ways of making them (r.ways): WAY[id] = chosen index, 0 = the recipe's own steps.
+// Way 1+ may bring its own st / ing / time. Nutrition and grade always use way 0 (r.ingShop).
+export const WAY = {};
+function withWays(r) {
+  if (!r.ways) return r;
+  const base = { st: r.st, ing: r.ing, time: r.time };
+  const pick = (k) => { const w = r.ways[WAY[r.id] || 0] || {}; return w[k] ?? base[k]; };
+  r.ingShop = base.ing;
+  Object.defineProperty(r, 'st', { get: () => pick('st'), enumerable: true, configurable: true });
+  Object.defineProperty(r, 'ing', { get: () => pick('ing'), enumerable: true, configurable: true });
+  Object.defineProperty(r, 'time', { get: () => pick('time'), enumerable: true, configurable: true });
+  return r;
+}
 const ROLL = (what, en) => [
   `Razvučenu jufku poprskaj uljem i po njoj u tankim trakama rasporedi ${what}, s razmakom od dva prsta. Podigni stolnjak s jedne strane da se jufka sama zarola u dugu rolu, pa je isijeci na komade dužine tepsije. Isto ponovi s ostalim jufkama.`,
   `Sprinkle the stretched sheet with oil and lay ${en} over it in thin lines, two fingers apart. Lift the tablecloth on one side so the sheet rolls itself into a long roll, then cut it into tin-length pieces. Repeat with the other sheets.`,
@@ -173,7 +186,7 @@ function withJufka(r) {
   return r;
 }
 
-export const RECIPES = [...BOOK_RECIPES, ...BOOK2_RECIPES, ...TRAD_RECIPES, ...SWEET_RECIPES, ...SWEET2_RECIPES, ...MEAL_RECIPES, ...SLO_RECIPES, ...MORE_RECIPES, ...EXTRA_RECIPES, ...SALAD_RECIPES, ...SIDE_RECIPES, ...GRILL_RECIPES, ...COMBO_RECIPES, ...ZIM_RECIPES, ...UZINA_RECIPES].map(derive).map(withJufka);
+export const RECIPES = [...BOOK_RECIPES, ...BOOK2_RECIPES, ...TRAD_RECIPES, ...SWEET_RECIPES, ...SWEET2_RECIPES, ...MEAL_RECIPES, ...SLO_RECIPES, ...MORE_RECIPES, ...EXTRA_RECIPES, ...SALAD_RECIPES, ...SIDE_RECIPES, ...GRILL_RECIPES, ...COMBO_RECIPES, ...ZIM_RECIPES, ...UZINA_RECIPES].map(derive).map(withJufka).map(withWays);
 export const R = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
 
 // Holiday menus. alt = used instead when "bez svinjetine" is on.

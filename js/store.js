@@ -31,6 +31,7 @@ export function defaults() {
     meatless: 0,       // 0–3: meatless days (3 = vegetarian)
     health: 0,         // 0–3: prefer dishes with grade A/B
     jufka: 'home',     // pite: 'home' = hand-stretched jufke (dough steps added) · 'shop' = bought sheets
+    ways: {},          // recipe id → chosen way of making it (index into r.ways), e.g. musaka with or without frying
     equipment: { oven: 1, pressure: 1, sac: 0, kazan: 0, grill: 0 },
     mode: 'normal',    // normal | ramazan | katolicki | pravoslavni
     range: 'week',     // plan length: dish | day | week | month

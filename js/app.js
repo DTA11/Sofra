@@ -1,4 +1,4 @@
-import { RECIPES, R, MENUS, JUF } from './data/index.js';
+import { RECIPES, R, MENUS, JUF, WAY } from './data/index.js';
 import { ING, SECTIONS, MEAT_ALT, DISLIKE_GROUPS, dislikedIn } from './data/ingredients.js';
 import { t, L, keys, regionCountry, tx, setLang, getLang, unitLabel, DAYS, MONTHS } from './i18n.js';
 import * as store from './store.js';
@@ -119,6 +119,7 @@ function route() {
   stopWake();
   if (name !== 'cook') stopVoice();
   JUF.home = S().jufka !== 'shop';
+  Object.assign(WAY, S().ways || {});
   document.body.classList.toggle('cooking', name === 'cook');
   $('#main').innerHTML = fn(decodeURIComponent(arg || ''));
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (['recipe', 'jna', 'vojnicka', 'dorucci', 'rostilj', 'zimnica', 'uzina', 'holidays'].includes(name) ? (name === 'holidays' ? 'plan' : 'recipes') : name)));
@@ -672,6 +673,7 @@ function viewRecipe(id) {
       ${scaler}
       ${isZim(r) ? zimInfo(r) : ''}
       ${r.juf ? jufSwitch() : ''}
+      ${r.ways ? waySwitch(r) : ''}
       <h3>${t('ingredients')}</h3>
       <ul class="ings">${r.ing.map((i) => ingLine(i, f)).join('')}</ul>
       ${guideLinks(r)}
@@ -688,6 +690,14 @@ function zimInfo(r) {
     ${r.wait ? `<p class="small muted">⏳ ${esc(tx(r.wait))}</p>` : ''}
     <p class="small"><a href="#/zimnica">${t('zimCal')} →</a></p></div>`;
 }
+/** Two ways of making one recipe (e.g. fried or raw potato) — the choice is remembered per recipe. */
+function waySwitch(r) {
+  const k = WAY[r.id] || 0, w = r.ways[k];
+  return `<div class="jufsw"><span class="flabel">${t('wayLabel')}</span><div class="chips">
+    ${r.ways.map((x, i) => `<button class="chip ${i === k ? 'on' : ''}" data-act="way" data-id="${r.id}" data-v="${i}">${esc(tx([x.bs, x.en]))}</button>`).join('')}</div>
+    ${w.hint ? `<small class="muted">${esc(tx(w.hint))}</small>` : ''}</div>`;
+}
+
 /** Homemade or shop-bought pastry sheets — one switch for every pita that uses jufke. */
 function jufSwitch() {
   return `<div class="jufsw"><span class="flabel">${t('jufka')}</span><div class="chips">
@@ -735,7 +745,7 @@ function renderCookStep() {
   const r = R[cook.id];
   const s = r.st[cook.i];
   const body = $('#cookBody'); if (!body) return;
-  body.innerHTML = `${r.juf && cook.i === 0 ? jufSwitch() : ''}<div class="stepno">${t('step')} ${cook.i + 1} ${t('of')} ${r.st.length}</div>
+  body.innerHTML = `${r.juf && cook.i === 0 ? jufSwitch() : ''}${r.ways && cook.i === 0 ? waySwitch(r) : ''}<div class="stepno">${t('step')} ${cook.i + 1} ${t('of')} ${r.st.length}</div>
     <p class="bigstep">${esc(tx(s))}</p>
     ${s[2] ? `<button class="btn primary big steptimer" data-act="timer" data-m="${s[2]}" data-key="${cook.id}:${cook.i}" data-label="${esc(stepLabel(r, cook.i))}">${ICON.timer} ${t('timer')} ${s[2]} min</button>` : ''}`;
   markStepTimer();
@@ -1199,6 +1209,7 @@ document.addEventListener('click', (e) => {
     case 'fclear': ui.filters = { q: '', cu: new Set(), type: '', main: '', meal: '', time: '', eq: '', diet: new Set(), occ: '', season: false, fav: false, grill: false, sub: '', reg: '', grade: new Set() }; rer(); break;
     case 'fav': store.toggleFav(el.dataset.id); rer(); break;
     case 'jufka': { st.jufka = el.dataset.v; store.save(); cook = null; rerender(); break; }
+    case 'way': { const v = Number(el.dataset.v); st.ways = { ...(st.ways || {}), [el.dataset.id]: v }; WAY[el.dataset.id] = v; store.save(); if (cook) { cook.i = 0; renderCookStep(); } else rerender(); break; }
     case 'serv': { const r = R[el.dataset.id]; const cur = ui.serv[r.id] ?? defaultServ(r); ui.serv[r.id] = Math.max(1, cur + Number(el.dataset.d)); rer(); break; }
     case 'setserv': ui.serv[el.dataset.id] = Number(el.dataset.v); rer(); break;
     case 'stepnum': case 'steprule': {
