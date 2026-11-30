@@ -45,3 +45,4 @@ The book files are NOT in the repo (and must never be added). tools/book-notes.m
 
 ## Done
 - A — 28. 11. 2026: 11 recipes, js/data/recipes-books2.js (sofra-v109; grades: 4×A, 2×B, 4×C, 1×D)
+- B — 30. 11. 2026: 11 recipes, js/data/recipes-books2.js (sofra-v120; grades: 1×A, 4×B, 2×C, 4×D); new ingredient ginger_ground. Somun is a side (not picked by the planner).

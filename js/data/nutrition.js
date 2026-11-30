@@ -56,7 +56,7 @@ export const NUT = {
   stock_cube: [250, 10, 20, 10, 15, 5, 0, 50, 0], // per 100 g of cube; as ready stock see STOCK
   // spices
   salt: [0, 0, 0, 0, 0, 0, 0, 100, 0], salt_coarse: [0, 0, 0, 0, 0, 0, 0, 100, 0], mustard_seed: [508, 26, 36, 2, 28, 7, 12, 0, 0], pepper_black: SPICE, paprika_sweet: [282, 14, 13, 2, 54, 10, 35, 0.1, 0], paprika_hot: SPICE,
-  bay_leaf: SPICE, vegeta: [200, 5, 1, 0.2, 30, 10, 2, 55, 0], cinnamon: SPICE, cloves: SPICE, nutmeg: SPICE, oregano: SPICE, thyme: SPICE,
+  bay_leaf: SPICE, vegeta: [200, 5, 1, 0.2, 30, 10, 2, 55, 0], cinnamon: SPICE, ginger_ground: SPICE, cloves: SPICE, nutmeg: SPICE, oregano: SPICE, thyme: SPICE,
   basil: [23, 3.2, 0.6, 0, 2.7, 0.3, 1.6, 0, 1], rosemary: SPICE, saffron: SPICE, chili: SPICE, mint_dry: SPICE, caraway: SPICE, marjoram: SPICE,
   // jars & tins
   tomato_can: [21, 1.2, 0.2, 0, 3.5, 3, 1, 0.1, 1], tomato_paste: [82, 4.3, 0.5, 0.1, 19, 12, 4.1, 0.1, 1], mayonnaise: [680, 1, 75, 6, 1.5, 1.3, 0, 1.3, 0],

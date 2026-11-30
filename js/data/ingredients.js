@@ -157,6 +157,7 @@ const list = [
   ['bay_leaf', 'Lovorov list', 'Bay leaf', 'spice', { st: 1 }],
   ['vegeta', 'Začin za jela', 'All-purpose seasoning', 'spice', { st: 1 }],
   ['cinnamon', 'Cimet', 'Cinnamon', 'spice', {}],
+  ['ginger_ground', 'Mljeveni đumbir', 'Ground ginger', 'spice', {}],
   ['cloves', 'Klinčići', 'Cloves', 'spice', {}],
   ['nutmeg', 'Muškatni oraščić', 'Nutmeg', 'spice', {}],
   ['oregano', 'Origano', 'Oregano', 'spice', {}],
