@@ -61,6 +61,7 @@ js/data/recipes-vojnicka2.js vojnička kuhinja II (serija C, 30. 11. 2026): kuć
 js/data/recipes-home2.js domaća jela I (serija 1, 30. 11. 2026): 15 svakodnevnih kućnih jela
 js/data/recipes-home3.js domaća jela II (serija 2, 30. 11. 2026): 16 jela — posno, bez mesa, pečenja, domaći hljeb i pogača
 js/data/recipes-world1.js iz svijeta I (serija 3, 30. 11. 2026): 15 jela — rezanci, ramen, pho, gyoza, proljetne rolice (cu `svijet` → stil planera „Iz svijeta“)
+js/data/recipes-world2.js iz svijeta II (serija 4, 30. 11. 2026): 15 jela — bowl (poke, bibimbap, falafel i humus, tofu, kvinoja, smoothie bowl…)
 js/data/recipes-trad.js   ostala jela (tekst i količine napisani za Sofru)
 js/data/recipes-sweet.js  slatko
 js/data/recipes-slo.js    slovenska kuhinja (tekst i količine napisani za Sofru)
