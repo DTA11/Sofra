@@ -889,6 +889,16 @@ function qtyText(it) {
 }
 function curPart() { const ps = shopParts(); return ps.includes(ui.shopPart) ? ui.shopPart : ps[0]; }
 function partLabel(p) { return p === 'big' ? t('bigShop') : p[0] === 'w' ? `${Number(p.slice(1)) + 1}. ${t('weekN')}` : ''; }
+/** Košarica (the family's receipt & price app) takes the list as a link: #add=name|qty\nname|qty…&from=Sofra */
+const KOSARICA_URL = 'https://grocceria.netlify.app/';
+function kosaricaLink() {
+  const { sections } = shoppingList(curPart());
+  const st = S();
+  const lines = [];
+  sections.forEach((s) => s.items.filter((it) => !st.shop.checked[it.key]).forEach((it) => lines.push(`${iname(it.id)}|${qtyText(it)}`.replace(/[\n;]/g, ' '))));
+  st.shop.extra.filter((e) => !e.done).forEach((e) => lines.push(e.text.replace(/[\n;|]/g, ' ')));
+  return `${KOSARICA_URL}#add=${encodeURIComponent(lines.join('\n'))}&from=Sofra`;
+}
 function shopText() {
   const { sections } = shoppingList(curPart());
   const st = S();
@@ -936,6 +946,7 @@ function viewShop() {
     <div class="row gap wrap share">
       <button class="btn" data-act="send" data-kind="shop">${ICON.share} ${t('send')}</button>
       <button class="btn" data-act="print" data-kind="shop">${ICON.doc} ${t('pdf')}</button>
+      <button class="btn" data-act="kosarica">🛒 ${t('toKosarica')}</button>
     </div>
     ${!sections.length ? `<div class="empty">✓ ${t('youHave')}</div>` : ''}
     ${sections.map((s) => `<section class="ssec"><h3>${esc(L('sec', s.sec))}</h3>${s.items.map(item).join('')}</section>`).join('')}
@@ -1259,6 +1270,7 @@ document.addEventListener('click', (e) => {
       else sendText(shopText(), t('printShop'));
       break;
     }
+    case 'kosarica': toast(t('sentKosarica')); window.open(kosaricaLink(), '_blank', 'noopener'); break;
     case 'xdel': st.shop.extra.splice(Number(el.dataset.k), 1); store.save(); rer(); break;
     case 'clearbought': {
       const { sections } = shoppingList(curPart());

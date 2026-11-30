@@ -1,5 +1,5 @@
 // Sofra service worker — offline app shell. Bump VERSION on every deploy that changes files.
-const VERSION = 'sofra-v126';
+const VERSION = 'sofra-v127';
 const FILES = [
   './',
   'index.html',
