@@ -168,14 +168,14 @@ export function groupOf(r) {
 const SIDES = {
   pie: [['uz-jogurt', 5], ['uz-kiselo-mlijeko', 4], ['paradajz-salata', 1], ['mijesana-salata', 1], ['satrica', 1.5], ['paradajz-kajmak', 1], ['kupus-salata', 0.6], ['salata-cvekla', 0.5]],
   beans: [['kupus-salata', 4], ['uz-kiseli-kupus', 3], ['salata-luk', 3], ['uz-tursija', 2], ['paradajz-salata', 1.5], ['mijesana-salata', 1], ['salata-kupus-mrkva', 1.5]],
-  grill: [['salata-luk', 3], ['uz-kajmak-ajvar', 3], ['paradajz-salata', 2], ['sopska', 2], ['urnebes', 2.5], ['umak-jogurt-luk', 1.5], ['mijesana-salata', 1.5], ['kupus-salata', 1], ['pecene-paprike-salata', 1]],
+  grill: [['salata-luk', 3], ['uz-kajmak-ajvar', 3], ['paradajz-salata', 2], ['sopska', 2], ['urnebes', 2.5], ['umak-jogurt-luk', 1.5], ['mijesana-salata', 1.5], ['kupus-salata', 1], ['pecene-paprike-salata', 1], ['salata-pecen-patlidzan', 1]],
   pasta: [['zelena-salata', 4], ['paradajz-salata', 2], ['mijesana-salata', 2], ['krastavac-salata', 2], ['kupus-salata', 1.5], ['salata-kupus-mrkva', 1]],
   breaded: [['zelena-salata', 3], ['mijesana-salata', 2], ['krastavac-salata', 2], ['paradajz-salata', 2], ['kupus-salata', 1.5], ['salata-cvekla', 1]],
   fish: [['zelena-salata', 3], ['paradajz-salata', 2], ['mijesana-salata', 2], ['kupus-salata', 1.5], ['krastavac-salata', 1], ['umak-jogurt-luk', 0.7]],
   light: [['uz-kiselo-mlijeko', 3], ['uz-jogurt', 3], ['zelena-salata', 2], ['paradajz-kajmak', 1.5], ['mijesana-salata', 1], ['satrica', 1], ['kupus-salata', 1], ['salata-cvekla', 1], ['uz-tursija', 0.7]],
   stuffed: [['uz-kiselo-mlijeko', 3], ['uz-jogurt', 2], ['zelena-salata', 1.5], ['mijesana-salata', 1], ['kupus-salata', 1]],
   corba: [['zelena-salata', 2], ['mijesana-salata', 2], ['kupus-salata', 2], ['uz-tursija', 1.5], ['paradajz-salata', 1.5], ['uz-kiseli-kupus', 1]],
-  meat: [['zelena-salata', 3], ['mijesana-salata', 2.5], ['kupus-salata', 2.5], ['paradajz-salata', 2], ['uz-kiseli-kupus', 2], ['uz-tursija', 1.5], ['krastavac-salata', 1.5], ['sopska', 1.5], ['salata-cvekla', 1.5], ['salata-kupus-mrkva', 1], ['pecene-paprike-salata', 1]],
+  meat: [['zelena-salata', 3], ['mijesana-salata', 2.5], ['kupus-salata', 2.5], ['paradajz-salata', 2], ['uz-kiseli-kupus', 2], ['uz-tursija', 1.5], ['krastavac-salata', 1.5], ['sopska', 1.5], ['salata-cvekla', 1.5], ['salata-kupus-mrkva', 1], ['pecene-paprike-salata', 1], ['salata-pecen-patlidzan', 0.8]],
   none: [],
 };
 /** Is a supa a good starter before this main? Never before a čorba, beans, a thick stew or a salad meal. */
