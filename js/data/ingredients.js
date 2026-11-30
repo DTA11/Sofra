@@ -16,6 +16,7 @@ const list = [
   ['chicken', 'Cijelo pile', 'Whole chicken', 'meat', { p: 1, kind: 'chicken' }],
   ['chicken_legs', 'Pileći batci', 'Chicken legs', 'meat', { p: 1, kind: 'chicken' }],
   ['chicken_breast', 'Pileća prsa', 'Chicken breast', 'meat', { p: 1, kind: 'chicken' }],
+  ['chicken_liver', 'Pileća jetrica', 'Chicken livers', 'meat', { p: 1, kind: 'chicken' }],
   ['chicken_wings', 'Pileća krilca', 'Chicken wings', 'meat', { p: 1, kind: 'chicken' }],
   ['turkey', 'Puretina', 'Turkey', 'meat', { p: 1, kind: 'chicken' }],
   ['smoked_beef', 'Suho goveđe meso', 'Smoked dried beef', 'deli', { kind: 'beef', mt: 1, prod: 1 }],
@@ -148,6 +149,7 @@ const list = [
   ['wine_white', 'Bijelo vino', 'White wine', 'other', {}],
   ['vinegar', 'Sirće', 'Vinegar', 'dry', { st: 1 }],
   ['stock_cube', 'Domaći temeljac ili kocka', 'Stock (or cube)', 'dry', {}],
+  ['tarhana', 'Tarhana', 'Tarhana (dried dough crumbs)', 'dry', {}],
 
   // Začini
   ['salt', 'So', 'Salt', 'spice', { st: 1 }],

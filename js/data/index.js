@@ -2,6 +2,7 @@ import { ING } from './ingredients.js';
 import { BOOK_RECIPES } from './recipes-books.js';
 import { BOOK2_RECIPES } from './recipes-books2.js';
 import { VOJNICKA2_RECIPES } from './recipes-vojnicka2.js';
+import { HOME2_RECIPES } from './recipes-home2.js';
 import { TRAD_RECIPES } from './recipes-trad.js';
 import { SWEET_RECIPES } from './recipes-sweet.js';
 import { SWEET2_RECIPES } from './recipes-sweet2.js';
@@ -187,7 +188,7 @@ function withJufka(r) {
   return r;
 }
 
-export const RECIPES = [...BOOK_RECIPES, ...BOOK2_RECIPES, ...VOJNICKA2_RECIPES, ...TRAD_RECIPES, ...SWEET_RECIPES, ...SWEET2_RECIPES, ...MEAL_RECIPES, ...SLO_RECIPES, ...MORE_RECIPES, ...EXTRA_RECIPES, ...SALAD_RECIPES, ...SIDE_RECIPES, ...GRILL_RECIPES, ...COMBO_RECIPES, ...ZIM_RECIPES, ...UZINA_RECIPES].map(derive).map(withJufka).map(withWays);
+export const RECIPES = [...BOOK_RECIPES, ...BOOK2_RECIPES, ...VOJNICKA2_RECIPES, ...HOME2_RECIPES, ...TRAD_RECIPES, ...SWEET_RECIPES, ...SWEET2_RECIPES, ...MEAL_RECIPES, ...SLO_RECIPES, ...MORE_RECIPES, ...EXTRA_RECIPES, ...SALAD_RECIPES, ...SIDE_RECIPES, ...GRILL_RECIPES, ...COMBO_RECIPES, ...ZIM_RECIPES, ...UZINA_RECIPES].map(derive).map(withJufka).map(withWays);
 export const R = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
 
 // Holiday menus. alt = used instead when "bez svinjetine" is on.

@@ -58,6 +58,7 @@ js/data/ingredients.js  katalog namirnica (odjeljak, sezona, zimnica, kvarljivo)
 js/data/recipes-books.js  recepti po Lakišiću i vojničkim recepturama (količine i vremena kao u knjizi, tekst nov)
 js/data/recipes-books2.js još jela po Lakišiću (serije A i B, 28.–30. 11. 2026; činjenice iz tools/book-notes.md)
 js/data/recipes-vojnicka2.js vojnička kuhinja II (serija C, 30. 11. 2026): kućni recepti u duhu vojničke kuhinje, 16 jela
+js/data/recipes-home2.js domaća jela I (serija 1, 30. 11. 2026): 15 svakodnevnih kućnih jela
 js/data/recipes-trad.js   ostala jela (tekst i količine napisani za Sofru)
 js/data/recipes-sweet.js  slatko
 js/data/recipes-slo.js    slovenska kuhinja (tekst i količine napisani za Sofru)
