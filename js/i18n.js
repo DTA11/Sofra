@@ -242,12 +242,13 @@ const LISTS = {
   cu: {
     bosanska: ['Bosna i Hercegovina', 'Bosnia & Herzegovina'], srpska: ['Srbija', 'Serbia'], hrvatska: ['Hrvatska', 'Croatia'],
     slovenska: ['Slovenija', 'Slovenia'], bugarska: ['Bugarska', 'Bulgaria'], madjarska: ['Mađarska', 'Hungary'], grcka: ['Grčka', 'Greece'], turska: ['Turska', 'Turkey'], italian: ['Italija', 'Italy'], french: ['Francuska', 'France'],
-    svakodnevno: ['Svakodnevno (cijeli Balkan)', 'Everyday (all Balkans)'], jna: ['Vojnička kuhinja', 'Army kitchen'],
+    svakodnevno: ['Svakodnevno (cijeli Balkan)', 'Everyday (all Balkans)'], jna: ['Vojnička kuhinja', 'Army kitchen'], svijet: ['Iz svijeta', 'From around the world'],
   },
   style: {
     domaca: ['Domaća jela (variva, pite, pečenja)', 'Home cooking (stews, pies, roasts)'], tjestenina: ['Tjestenina i rižoto', 'Pasta & risotto'],
     evropska: ['Evropska klasika (gulaši, zapečena jela, salate)', 'European classics (braises, oven bakes, salads)'], vojnicka: ['Vojnička kuhinja', 'Army kitchen'],
     rostilj: ['Roštilj (ćevapi, ražnjići, riba i povrće sa žara)', 'Grill (ćevapi, skewers, grilled fish and veg)'],
+    svijet: ['Iz svijeta (rezanci, bowl, curry, tacos)', 'From around the world (noodles, bowls, curries, tacos)'],
   },
   // regions: only dishes that really belong to one region get one. [bs, en, country]
   reg: {

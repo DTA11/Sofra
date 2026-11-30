@@ -7,7 +7,7 @@ Bosanski (ijekavica) prvo, engleski kao prekidač.
 pregledniku na telefonu (`localStorage`). Sigurnosna kopija: *Postavke → Izvezi (JSON)* / *Uvezi*.
 
 ## Šta radi
-- Sedmični plan: u postavkama „Šta kuhamo“ biraš koliko često dolaze domaća jela, tjestenina i rižoto, evropska klasika, vojnička kuhinja i roštilj. Porijeklo jela (država/regija) postoji samo u podacima i nigdje se ne prikazuje.
+- Sedmični plan: u postavkama „Šta kuhamo“ biraš koliko često dolaze domaća jela, tjestenina i rižoto, evropska klasika, vojnička kuhinja, roštilj i jela iz svijeta (rezanci, bowl, curry, tacos; stil `svijet`, zadano „rijetko“). Porijeklo jela (država/regija) postoji samo u podacima i nigdje se ne prikazuje.
 - Klizači „Bez mesa“ (ne / bar 2 dana / bar 4 dana / uvijek — tada ni ribe) i „Zdravije“ (0–3; češće ocjene A–B, na najvišem nivou rijetko D/E i najviše 1 desert sedmično). Stari prekidač „Prednost zdravijim jelima“ se prevodi u Zdravije = 2.
 - **Pohovano** (js/data/recipes-meals.js): Bečka šnicla, svinjska šnicla, pileća prsa, riblji file, lignje s tartar umakom; bez mesa: patlidžan, karfiol, šampinjoni, sir (uz postojeće tikvice i popeke). Ulje „za prženje“ se u nutrijentima računa samo 15 %.
 - **Uz ručak** (js/data/recipes-sides.js, pravila u planner.js `SIDES`, `groupOf`, `supaFits`): predjelo je samo **bistra supa** (`supa: 1` — pileća, goveđa, od povrća, s knedlicama od griza, vojnička pileća); **čorbe** su glavno jelo ili lagana večera. Postavka „Supa prije ručka“: nikad / ponekad (vikend, pite, pečenja, pohovano, punjena jela) / uvijek; nikad uz grah, gulaše i čorbe. **Prilog** (salata, jogurt, kiselo mlijeko, kiseli kupus, turšija, kajmak i ajvar) bira se po vrsti jela, samo u sezoni, prvo iz zimnice; ne ponavlja namirnicu iz glavnog jela (`key`). Prilozi tipa `side` se ne prikazuju u listi recepata i ne troše cijelu teglu. Ramazan zadržava čorbu za iftar.
@@ -60,6 +60,7 @@ js/data/recipes-books2.js još jela po Lakišiću (serije A i B, 28.–30. 11. 2
 js/data/recipes-vojnicka2.js vojnička kuhinja II (serija C, 30. 11. 2026): kućni recepti u duhu vojničke kuhinje, 16 jela
 js/data/recipes-home2.js domaća jela I (serija 1, 30. 11. 2026): 15 svakodnevnih kućnih jela
 js/data/recipes-home3.js domaća jela II (serija 2, 30. 11. 2026): 16 jela — posno, bez mesa, pečenja, domaći hljeb i pogača
+js/data/recipes-world1.js iz svijeta I (serija 3, 30. 11. 2026): 15 jela — rezanci, ramen, pho, gyoza, proljetne rolice (cu `svijet` → stil planera „Iz svijeta“)
 js/data/recipes-trad.js   ostala jela (tekst i količine napisani za Sofru)
 js/data/recipes-sweet.js  slatko
 js/data/recipes-slo.js    slovenska kuhinja (tekst i količine napisani za Sofru)

@@ -149,10 +149,11 @@ const SOUPS = () => RECIPES.filter((r) => r.type === 'soup' && (r.supa || S().mo
 const GUSTO = ['bosanski-lonac', 'gulas', 'vojnicki-gulas-krompir', 'bograc', 'pileci-paprikas', 'krompir-paprikas', 'boeuf-bourguignon', 'pasticada', 'brodet', 'slanutak-meso', 'kalja', 'kljukusa', 'kacamak'];
 const STUFFED = ['sarma-junetina', 'punjene-paprike', 'sogan-dolma', 'klepe', 'japrak-rastan', 'posna-sarma'];
 const PIE_LIKE = ['kacamak', 'sirovi-struklji', 'zagorski-strukli', 'idrijski-zlikrofi', 'kompir-mandza'];
-/** Kind of main for pairing: pie · beans · grill · pasta · breaded · fish · light · stuffed · corba · none · meat */
+/** Kind of main for pairing: svijet · pie · beans · grill · pasta · breaded · fish · light · stuffed · corba · none · meat */
 export function groupOf(r) {
   if (!r) return 'none';
   if (r.type === 'salad' || r.type === 'breakfast' || r.main === 'eggs' || r.id === 'tost-sir') return 'none';
+  if (r.style === 'svijet') return 'svijet'; // noodles, ramen, bowls, curries: a fresh crunchy salad, never a supa first
   if (r.type === 'soup') return 'corba';
   if (r.type === 'pie' || PIE_LIKE.includes(r.id)) return 'pie';
   if (r.main === 'beans' || ['kranjska-zelje'].includes(r.id)) return 'beans';
@@ -176,12 +177,13 @@ const SIDES = {
   stuffed: [['uz-kiselo-mlijeko', 3], ['uz-jogurt', 2], ['zelena-salata', 1.5], ['mijesana-salata', 1], ['kupus-salata', 1]],
   corba: [['zelena-salata', 2], ['mijesana-salata', 2], ['kupus-salata', 2], ['uz-tursija', 1.5], ['paradajz-salata', 1.5], ['uz-kiseli-kupus', 1]],
   meat: [['zelena-salata', 3], ['mijesana-salata', 2.5], ['kupus-salata', 2.5], ['paradajz-salata', 2], ['uz-kiseli-kupus', 2], ['uz-tursija', 1.5], ['krastavac-salata', 1.5], ['sopska', 1.5], ['salata-cvekla', 1.5], ['salata-kupus-mrkva', 1], ['pecene-paprike-salata', 1], ['salata-pecen-patlidzan', 0.8]],
+  svijet: [['krastavac-salata', 3], ['salata-kupus-mrkva', 2.5], ['zelena-salata', 2], ['kupus-salata', 1.5], ['paradajz-salata', 1]],
   none: [],
 };
 /** Is a supa a good starter before this main? Never before a čorba, beans, a thick stew or a salad meal. */
 export function supaFits(r) {
   const g = groupOf(r);
-  return !!r && !['corba', 'beans', 'none'].includes(g) && !GUSTO.includes(r.id);
+  return !!r && !['corba', 'beans', 'none', 'svijet'].includes(g) && !GUSTO.includes(r.id);
 }
 /** "Supa uz ručak": 0 never · 1 sometimes (weekend, pies, roasts, breaded, stuffed) · 2 with every lunch where it fits */
 function wantSupa(r, ctx) {

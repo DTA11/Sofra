@@ -17,6 +17,7 @@ import { SIDE_RECIPES } from './recipes-sides.js';
 import { GRILL_RECIPES } from './recipes-grill.js';
 import { ZIM_RECIPES } from './recipes-zimnica.js';
 import { UZINA_RECIPES } from './recipes-uzina.js';
+import { WORLD1_RECIPES } from './recipes-world1.js';
 
 export const SOURCES = {
   lakisic: {
@@ -42,9 +43,10 @@ export const SOURCES = {
 };
 
 // Planner styles: the plan mixes kitchens by style, not by country.
-export const STYLES = ['domaca', 'tjestenina', 'evropska', 'vojnicka', 'rostilj'];
+export const STYLES = ['domaca', 'tjestenina', 'evropska', 'vojnicka', 'rostilj', 'svijet'];
 const PASTA = ['spaghetti', 'pasta_short', 'tagliatelle', 'lasagne', 'arborio', 'gnocchi'];
 function styleOf(r) {
+  if (r.cu === 'svijet') return 'svijet'; // noodles, bowls, curries, tacos: their own slider in "Šta kuhamo"
   if (r.grill && r.type !== 'side') return 'rostilj'; // dishes off the grill: their own slider in "Šta kuhamo"
   if (r.cu === 'jna') return 'vojnicka';
   if (r.cu === 'italian' || r.cu === 'french') return r.ing.some((i) => PASTA.includes(i[0])) ? 'tjestenina' : 'evropska';
@@ -189,7 +191,7 @@ function withJufka(r) {
   return r;
 }
 
-export const RECIPES = [...BOOK_RECIPES, ...BOOK2_RECIPES, ...VOJNICKA2_RECIPES, ...HOME2_RECIPES, ...HOME3_RECIPES, ...TRAD_RECIPES, ...SWEET_RECIPES, ...SWEET2_RECIPES, ...MEAL_RECIPES, ...SLO_RECIPES, ...MORE_RECIPES, ...EXTRA_RECIPES, ...SALAD_RECIPES, ...SIDE_RECIPES, ...GRILL_RECIPES, ...COMBO_RECIPES, ...ZIM_RECIPES, ...UZINA_RECIPES].map(derive).map(withJufka).map(withWays);
+export const RECIPES = [...BOOK_RECIPES, ...BOOK2_RECIPES, ...VOJNICKA2_RECIPES, ...HOME2_RECIPES, ...HOME3_RECIPES, ...TRAD_RECIPES, ...SWEET_RECIPES, ...SWEET2_RECIPES, ...MEAL_RECIPES, ...SLO_RECIPES, ...MORE_RECIPES, ...EXTRA_RECIPES, ...SALAD_RECIPES, ...SIDE_RECIPES, ...GRILL_RECIPES, ...COMBO_RECIPES, ...ZIM_RECIPES, ...UZINA_RECIPES, ...WORLD1_RECIPES].map(derive).map(withJufka).map(withWays);
 export const R = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
 
 // Holiday menus. alt = used instead when "bez svinjetine" is on.

@@ -58,6 +58,12 @@ export const NUT = {
   salt: [0, 0, 0, 0, 0, 0, 0, 100, 0], salt_coarse: [0, 0, 0, 0, 0, 0, 0, 100, 0], mustard_seed: [508, 26, 36, 2, 28, 7, 12, 0, 0], pepper_black: SPICE, paprika_sweet: [282, 14, 13, 2, 54, 10, 35, 0.1, 0], paprika_hot: SPICE,
   bay_leaf: SPICE, vegeta: [200, 5, 1, 0.2, 30, 10, 2, 55, 0], cinnamon: SPICE, ginger_ground: SPICE, tarhana: [365, 12, 3, 1, 72, 6, 4, 1, 0], chicken_liver: [119, 17, 4.8, 1.6, 0.7, 0, 0, 0.2, 0], cloves: SPICE, nutmeg: SPICE, oregano: SPICE, thyme: SPICE,
   basil: [23, 3.2, 0.6, 0, 2.7, 0.3, 1.6, 0, 1], rosemary: SPICE, saffron: SPICE, chili: SPICE, mint_dry: SPICE, caraway: SPICE, marjoram: SPICE,
+  // from around the world (batch 3)
+  ginger: [80, 1.8, 0.8, 0.2, 18, 1.7, 2, 0, 0], bean_sprouts: [30, 3, 0.2, 0, 5.9, 4.1, 1.8, 0, 1], coriander: [23, 2.1, 0.5, 0, 3.7, 0.9, 2.8, 0.1, 1],
+  noodles: [350, 11, 1.5, 0.3, 72, 2, 3, 0.9, 0], rice_noodles: [360, 6, 0.6, 0.2, 80, 0, 1.6, 0, 0], soba: [340, 14, 1, 0.2, 70, 2, 4, 0.9, 0],
+  rice_paper: [330, 6, 0.6, 0.1, 81, 0, 1, 0.8, 0], peanuts: [585, 24, 49, 7, 21, 4, 8, 0, 0], sesame: [573, 17.7, 49.7, 7, 23.4, 0.3, 11.8, 0, 0], sesame_oil: OIL(14),
+  star_anise: SPICE, curry_powder: SPICE, soy_sauce: [53, 8, 0.6, 0.1, 4.9, 0.4, 0.8, 14.5, 0], miso: [199, 12, 6, 1, 26, 6, 5.4, 12.5, 0],
+  coconut_milk: [197, 2, 21, 18.9, 2.8, 2.6, 0, 0.03, 0], shrimp: [85, 20, 0.5, 0.1, 0, 0, 0, 0.6, 0],
   // jars & tins
   tomato_can: [21, 1.2, 0.2, 0, 3.5, 3, 1, 0.1, 1], tomato_paste: [82, 4.3, 0.5, 0.1, 19, 12, 4.1, 0.1, 1], mayonnaise: [680, 1, 75, 6, 1.5, 1.3, 0, 1.3, 0],
   peas: [77, 5.2, 0.4, 0.1, 13, 4.5, 5.5, 0, 1], corn: [86, 3.3, 1.4, 0.2, 19, 6, 2, 0, 1], pickles: [15, 0.5, 0.1, 0, 3, 2, 1, 2, 1],
@@ -95,22 +101,23 @@ export const PIECE = {
   eggs: 55, tomato: 120, carrot: 80, pepper: 150, zucchini: 250, lemon: 40, eggplant: 300, celery_stalk: 40, celery: 300, potato: 150,
   trout: 300, mackerel: 350, chili: 1, prunes: 10, pickles: 50, kranjska: 180, cucumber: 300, cloves: 0.1, bread: 200, apple: 180, tuna: 130,
   vanilla_sugar: 3, onion: 120, garlic: 5, lettuce: 300, cabbage: 1000, dates: 8,
-  banana: 120, orange: 150, mandarin: 70, pear: 170, hot_dogs: 50, cheese_spread: 17, beetroot: 200, pumpkin: 2000, // edible part; one processed-cheese portion
+  banana: 120, orange: 150, mandarin: 70, pear: 170, hot_dogs: 50, cheese_spread: 17, beetroot: 200, rice_paper: 9, star_anise: 1, cinnamon: 3, pumpkin: 2000, // edible part; one processed-cheese portion
 };
 // grams for a spoon / bunch / packet etc.
 export const UNIT_G = {
   g: 1, kg: 1000, ml: 1, l: 1000, dl: 100, kasika: 12, kasicica: 4, prst: 0.5, cen: 5, glavica: 120, sop: 50, list: 0.2, zrno: 0.05,
   saka: 30, kesica: 10, kriska: 35, jufka: 25,
 };
-export const SPOON = { flour: 10, cornmeal: 10, starch: 10, breadcrumbs: 8, powder_sugar: 8, cocoa: 7, paprika_sweet: 7, honey: 21, tomato_paste: 16, oil: 13, olive_oil: 13, lard_or_oil: 13, pumpkin_oil: 13, mustard: 15, horseradish: 15, milk: 15, vinegar: 15,
+export const SPOON = { soy_sauce: 16, miso: 18, sesame: 9, sesame_oil: 13, peanuts: 9, flour: 10, cornmeal: 10, starch: 10, breadcrumbs: 8, powder_sugar: 8, cocoa: 7, paprika_sweet: 7, honey: 21, tomato_paste: 16, oil: 13, olive_oil: 13, lard_or_oil: 13, pumpkin_oil: 13, mustard: 15, horseradish: 15, milk: 15, vinegar: 15,
   dzem: 20, marmalade: 20, pekmez: 20, choc_spread: 15, speculoos_spread: 15, peanut_butter: 16, maslo: 12, butter: 12, margarine: 12, kajmak: 15, ajvar: 15, pate: 15 };
 export const TEASPOON = { salt: 6, sugar: 4, honey: 7, paprika_sweet: 2.5, paprika_hot: 2.5, pepper_black: 2.5, cinnamon: 2.5 };
 export const PACKET = { tea: 2, baking_powder: 12, yeast: 7, vanilla_sugar: 10, saffron: 0.1, pudding: 40 };
-export const BUNCH = { spring_onion: 100, dill: 30, chives: 20, basil: 30, parsley: 50 };
+export const BUNCH = { coriander: 30, spring_onion: 100, dill: 30, chives: 20, basil: 30, parsley: 50 };
 export const HEAD = { lettuce: 300, cabbage: 1000, garlic: 40 };
 // cooked weight / raw weight (water taken up or lost)
 export const YIELD = {
   rice: 2.5, arborio: 3, spaghetti: 2.2, pasta_short: 2.2, tagliatelle: 2.2, lasagne: 2, soup_pasta: 2.5, beans: 2.4, lentils: 2.5, chickpeas: 2.2, barley: 2.8,
+  noodles: 2.2, rice_noodles: 2.3, soba: 2.2, rice_paper: 2,
   buckwheat: 2.5, cornmeal: 4, buckwheat_flour: 4, flour: 1.3,
 };
 // edible share of what is bought (bones, heads, skin)
