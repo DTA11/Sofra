@@ -468,7 +468,7 @@ export const BOOK2_RECIPES = [
     src: L('255'),
   },
   {
-    id: 'somun-tepsija', cu: 'bosanska', type: 'side', main: 'veg', time: 80, tApprox: 1, serves: 6, eq: ['oven'], kid: 1,
+    id: 'somun-tepsija', cu: 'bosanska', type: 'snack', main: 'veg', time: 80, tApprox: 1, serves: 6, eq: ['oven'], kid: 1, meal: ['snack', 'breakfast'],
     bs: 'Somun iz tepsije', en: 'Tray flatbread (somun)',
     ing: [
       ['flour', 500, 'g'],
@@ -482,7 +482,7 @@ export const BOOK2_RECIPES = [
       ['Tijesto premijesi, rasporedi u nauljenu tepsiju i ostavi još malo da naraste.', 'Knead the dough again, spread it in an oiled tin and leave it to rise a little more.', 10],
       ['Peci u rerni na 220 °C dok ne porumeni.', 'Bake at 220 °C until golden.', 30],
     ],
-    story: ['Mekan hljeb iz tepsije, bez puno muke: tijesto se samo umiješa, odmori i ispeče. Najbolji je još topao.', 'Soft bread baked in a tray with little fuss: the dough is just mixed, rested and baked. Best while still warm.'],
+    story: ['Mekan hljeb iz tepsije, bez puno muke: tijesto se samo umiješa, odmori i ispeče. Najbolji je još topao, s kajmakom ili uz čorbu.', 'Soft bread baked in a tray with little fuss: the dough is just mixed, rested and baked. Best while still warm, with kajmak or alongside a soup.'],
     src: L('416'),
   },
   {
